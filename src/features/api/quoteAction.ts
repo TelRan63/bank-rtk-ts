@@ -1,15 +1,15 @@
-import {putQuote} from "../quote/quoteSlice.ts";
 import type {AppDispatch} from "../../app/store.ts";
+import {fulfilled, pending, rejected} from "../quote/quoteSlice.ts";
 
 export const fetchQuote = () => {
     return (dispatch: AppDispatch) => {
-        dispatch(putQuote('Pending...'))
+        dispatch(pending())
         fetch('https://api.gameofthronesquotes.xyz/v1/random')
             .then(response => response.json())
-            .then(data => dispatch(putQuote(data.sentence)))
+            .then(data => dispatch(fulfilled(data.sentence)))
             .catch(error => {
                 console.log(error)
-                dispatch(putQuote('Failed to fetch quote. Please try again later.'))
+                dispatch(rejected())
             })
     }
 }

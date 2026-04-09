@@ -4,10 +4,11 @@ const quoteSlice = createSlice({
     name: 'quote',
     initialState: 'Winter is coming...',
     reducers: {
-        putQuote: (_state, action) => action.payload
+        pending: () => 'Pending...',
+        fulfilled: (_state, action) => action.payload,
+        rejected: () => 'Failed to fetch quote. Please try again later.'
     }
 })
 
-// type: 'quote/putQuote'
-export const {putQuote} = quoteSlice.actions
+export const {pending, fulfilled, rejected} = quoteSlice.actions
 export default quoteSlice.reducer
